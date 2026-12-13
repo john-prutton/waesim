@@ -17,6 +17,7 @@
     "clean": "rm -rf ./dist/*"
   },
   "dependencies": {
+    "@effect/sql-pg": "4.1.0",
     "@hapi/boom": "^10.0.1",
     "@types/qrcode-terminal": "^0.12.2",
     "@waesim/application": "workspace:^",

@@ -2,6 +2,7 @@ import * as Effect from "effect/Effect"
 import * as HttpRouter from "effect/http/HttpRouter"
 import * as HttpServerResponse from "effect/http/HttpServerResponse"
 import * as Layer from "effect/Layer"
+import * as Redacted from "effect/Redacted"
 import * as RpcSerialization from "effect/rpc/RpcSerialization"
 import * as RpcServer from "effect/rpc/RpcServer"
 import * as Stream from "effect/Stream"
@@ -44,7 +45,9 @@ HttpRouter.serve(AllRoutes).pipe(
   Layer.provide(RpcSerialization.layerJson),
   Layer.provide(RpcRoutesLive),
   // Layer.provide(FakeMessageService),
-  Layer.provide(WhatsAppMessageService),
+  Layer.provide(
+    WhatsAppMessageService(Redacted.make("postgresql://admin:admin@localhost:5432/test")),
+  ),
   Layer.launch,
   Effect.runPromise,
 )
