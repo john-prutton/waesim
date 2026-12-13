@@ -21,7 +21,7 @@
     "@types/qrcode-terminal": "^0.12.2",
     "@waesim/application": "workspace:^",
     "@waesim/domain": "workspace:^",
-    "@whiskeysockets/baileys": "7.0.0-rc14",
+    "@whiskeysockets/baileys": "7.2.1",
     "effect": "catalog:",
     "qrcode-terminal": "^0.12.0"
   },
