@@ -9,7 +9,7 @@ import * as Stream from "effect/Stream"
 import * as NodeHttpServer from "@effect/platform-node/NodeHttpServer"
 
 import { MessageService } from "@waesim/application/index.js"
-import { MessageRpcGroup } from "@waesim/application/rpc-contract.js"
+import { MessageRpcGroup, endpointSuffix } from "@waesim/application/rpc-contract.js"
 
 import { FakeMessageService } from "@waesim/fake-message-service/index.js"
 import { WhatsAppMessageService } from "@waesim/message-service/index.js"
@@ -22,7 +22,7 @@ const ApiRoutes = HttpRouter.use((router) =>
 
 const RpcRoutes = RpcServer.layerHttp({
   group: MessageRpcGroup,
-  path: "/rpc",
+  path: endpointSuffix,
   protocol: "websocket",
 })
 
