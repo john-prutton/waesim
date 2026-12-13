@@ -1,3 +1,5 @@
+import * as Config from "effect/Config"
+import * as ConfigProvider from "effect/ConfigProvider"
 import * as Effect from "effect/Effect"
 import * as HttpRouter from "effect/http/HttpRouter"
 import * as HttpServerResponse from "effect/http/HttpServerResponse"
@@ -39,15 +41,25 @@ const RpcRoutesLive = MessageRpcGroup.toLayer(
 )
 
 const AllRoutes = Layer.mergeAll(ApiRoutes, RpcRoutes)
+const ServerLive = Layer.unwrap(
+  Effect.gen(function* () {
+    const { port, databaseUrl, fake } = yield* Config.all({
+      port: Config.Port("PORT").pipe(Config.withDefault(3000)),
+      databaseUrl: Config.Redacted("DATABASE_URL"),
+      fake: Config.Boolean("FAKE"),
+    })
 
-HttpRouter.serve(AllRoutes).pipe(
-  Layer.provide(NodeHttpServer.layer(createServer, { port: 3000 })),
-  Layer.provide(RpcSerialization.layerJson),
-  Layer.provide(RpcRoutesLive),
-  // Layer.provide(FakeMessageService),
-  Layer.provide(
-    WhatsAppMessageService(Redacted.make("postgresql://admin:admin@localhost:5432/test")),
-  ),
+    return HttpRouter.serve(AllRoutes).pipe(
+      Layer.provide(NodeHttpServer.layer(createServer, { port })),
+      Layer.provide(RpcSerialization.layerJson),
+      Layer.provide(RpcRoutesLive),
+      Layer.provide(!fake ? WhatsAppMessageService(databaseUrl) : FakeMessageService),
+    )
+  }),
+)
+
+ServerLive.pipe(
   Layer.launch,
+  Effect.tapError((v) => Effect.logError(v)),
   Effect.runPromise,
 )

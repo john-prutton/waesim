@@ -78,9 +78,7 @@ export const WhatsAppMessageService = (postgresUrl: Redacted.Redacted<string>) =
   Layer.effect(
     MessageService,
     Effect.gen(function* () {
-      yield* Effect.log("test")
       const auth = yield* makePostgresAuthState("test")
-      yield* Effect.log("ing")
 
       const saveCreds = Effect.tryPromise({
         try: () => auth.saveCreds(),
@@ -105,9 +103,6 @@ export const WhatsAppMessageService = (postgresUrl: Redacted.Redacted<string>) =
 
         const sock = yield* Effect.acquireRelease(
           Effect.gen(function* () {
-            yield* Effect.log("ws starting")
-            yield* Effect.sleep("5 seconds")
-
             const sock = makeWASocket({ auth: auth.state })
 
             sock.ev.on("creds.update", () => Queue.offerUnsafe(signals, new CredsChanged()))
