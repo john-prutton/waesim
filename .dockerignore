@@ -1,0 +1,8 @@
+**/node_modules
+**/dist
+**/.turbo
+**/auth_info_baileys
+.git
+.env
+Dockerfile
+.dockerignore
